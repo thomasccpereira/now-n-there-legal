@@ -4,9 +4,10 @@ Public legal documents for the **Now'n There** iOS app.
 
 ## Documents
 
-| Document | Link |
+| Document | URL |
 |---|---|
-| Privacy Policy | [privacy-policy.md](./privacy-policy.md) |
+| 🔒 Privacy Policy | [thomasccpereira.github.io/now-n-there-legal](https://thomasccpereira.github.io/now-n-there-legal) |
+| 📄 Terms of Use | [thomasccpereira.github.io/now-n-there-legal/terms.html](https://thomasccpereira.github.io/now-n-there-legal/terms.html) |
 
 ## About
 
