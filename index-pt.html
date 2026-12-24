@@ -135,7 +135,27 @@
 
   footer { text-align: center; margin-top: 24px; font-size: 12px; color: var(--label); }
   footer a { color: var(--label); font-weight: 500; }
+  footer .lang-switch { margin-top: 8px; }
 </style>
+<link rel="alternate" hreflang="en" href="index.html">
+<link rel="alternate" hreflang="pt-BR" href="index-pt.html">
+<script>
+  (function () {
+    var current = "pt";
+    var alternate = "index.html";
+    var saved = null;
+    try { saved = localStorage.getItem("legal-lang"); } catch (e) {}
+    if (saved !== "pt" && saved !== "en") { saved = null; }
+    var browser = ((navigator.languages && navigator.languages[0]) || navigator.language || "").toLowerCase();
+    var preferred = saved || (browser.indexOf("pt") === 0 ? "pt" : "en");
+    if (preferred !== current) { location.replace(alternate + location.hash); }
+    document.addEventListener("click", function (event) {
+      var link = event.target.closest("a[data-lang]");
+      if (!link) { return; }
+      try { localStorage.setItem("legal-lang", link.getAttribute("data-lang")); } catch (e) {}
+    });
+  })();
+</script>
 </head>
 <body>
 <div class="wrapper">
@@ -192,7 +212,7 @@
 
     <div class="section">
       <div class="section-label">Contato</div>
-      <p>Dúvidas sobre esta política? Entre em contato pelo e-mail <a href="mailto:thomas@pereira.dev">thomas@pereira.dev</a>.</p>
+      <p>Dúvidas sobre esta política? Entre em contato pelo e-mail <a href="mailto:thomascalmon.cp@gmail.com">thomascalmon.cp@gmail.com</a>.</p>
     </div>
   </div>
 
@@ -202,6 +222,7 @@
 
   <footer>
     <p>© 2026 Now'n There · <a href="terms-pt.html">Termos de Uso</a></p>
+    <p class="lang-switch"><a href="index.html" hreflang="en" data-lang="en">English</a> · Português</p>
   </footer>
 
 </div>
